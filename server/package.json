@@ -1,0 +1,27 @@
+{
+  "name": "ttd-travels-backend",
+  "version": "1.0.0",
+  "description": "Backend server for TTD Travels using Express and Neon DB",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "cloudinary": "^1.41.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.4.0",
+    "multer-storage-cloudinary": "^4.0.0",
+    "nodemailer": "^10.1.1",
+    "pg": "^8.13.1",
+    "razorpay": "^2.9.8",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
