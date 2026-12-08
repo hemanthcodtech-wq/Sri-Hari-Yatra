@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from 'react';
 
 const AuthContext = createContext();
 
-const API_BASE = import.meta.env?.VITE_BACKEND_URL || 'http://localhost:5000/api';
+const API_BASE = import.meta.env?.VITE_BACKEND_URL || 'https://sri-hari-yatra-h64u.vercel.app/api';
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {

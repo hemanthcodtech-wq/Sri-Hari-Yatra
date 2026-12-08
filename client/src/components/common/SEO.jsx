@@ -35,7 +35,7 @@ export default function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
-      <link rel="canonical" href={`https://srihariyatratours.com${canonicalPath}`} />
+      <link rel="canonical" href={`https://sri-hari-yatra.vercel.app${canonicalPath}`} />
       <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
     </Helmet>
   );
