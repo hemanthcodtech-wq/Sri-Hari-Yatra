@@ -47,8 +47,16 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    if (window.__lenis) {
+      if (mobileOpen) {
+        window.__lenis.stop();
+      } else {
+        window.__lenis.start();
+      }
+    }
     return () => {
       document.body.style.overflow = '';
+      window.__lenis?.start();
     };
   }, [mobileOpen]);
 
@@ -60,6 +68,7 @@ export default function Header() {
     }`;
 
   return (
+    <>
     <header className="sticky top-0 z-50 w-full">
       {/* Top Information Bar */}
       <motion.div
@@ -365,6 +374,7 @@ export default function Header() {
           </button>
         </div>
       </div>
+    </header>
 
       {/* Mobile Full-Screen Overlay */}
       <AnimatePresence>
@@ -374,9 +384,24 @@ export default function Header() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 top-[92px] z-40 bg-[#031725] text-white overflow-y-auto lg:hidden"
+            className="fixed inset-0 z-[60] bg-[#031725] text-white overflow-y-auto lg:hidden flex flex-col"
           >
-            <nav className="flex flex-col p-6 space-y-4">
+            {/* Mobile Overlay Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#D4A017]/25 bg-[#06283D]/60">
+              <Link to="/" onClick={() => setMobileOpen(false)} className="bg-white/95 px-3 py-1.5 rounded-xl">
+                <img src={logo} alt={businessData.name} className="h-11 w-auto object-contain" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="p-2 rounded-full border border-[#D4A017]/40 text-[#F3D477] hover:bg-[#D4A017] hover:text-[#031725] transition-colors"
+                aria-label="Close Menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <nav className="flex flex-col p-6 space-y-1 flex-1">
               {[
                 { to: '/', label: 'Home' },
                 { to: '/about', label: 'About Us' },
@@ -385,6 +410,7 @@ export default function Header() {
                 { to: '/destinations', label: 'Destinations' },
                 { to: '/fleet', label: 'Our Fleet' },
                 { to: '/tariff', label: 'Tariff' },
+                { to: '/products', label: 'Products' },
                 { to: '/gallery', label: 'Gallery' },
                 { to: '/testimonials', label: 'Testimonials' },
                 { to: '/contact', label: 'Contact Us' },
@@ -392,21 +418,40 @@ export default function Header() {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#F3D477]"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between text-base font-medium py-3 border-b border-white/10 hover:text-[#F3D477] transition-colors"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <ArrowRight className="w-4 h-4 text-[#D4A017]/70" />
                 </Link>
               ))}
               <Link
                 to="/booking"
-                className="mt-4 w-full text-center py-3 rounded-full bg-[#D4A017] text-[#031725] font-semibold"
+                onClick={() => setMobileOpen(false)}
+                className="mt-6 w-full text-center py-3.5 rounded-full bg-[#D4A017] hover:bg-[#b88912] text-[#031725] font-semibold shadow-lg"
               >
                 Book Your Ride
               </Link>
             </nav>
+
+            {/* Mobile Overlay Footer Contact */}
+            <div className="px-6 py-5 bg-[#06283D]/50 border-t border-[#D4A017]/20 space-y-2 text-xs text-white/80">
+              <a href={businessData.primaryPhoneHref} className="flex items-center gap-2 hover:text-[#F3D477]">
+                <Phone className="w-3.5 h-3.5 text-[#D4A017]" />
+                <span>{businessData.primaryPhone}</span>
+              </a>
+              <a href={businessData.emailHref} className="flex items-center gap-2 hover:text-[#F3D477]">
+                <Mail className="w-3.5 h-3.5 text-[#D4A017]" />
+                <span>{businessData.email}</span>
+              </a>
+              <p className="flex items-center gap-2 text-white/65">
+                <MapPin className="w-3.5 h-3.5 text-[#D4A017]" />
+                <span>Tirupati, Andhra Pradesh</span>
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
