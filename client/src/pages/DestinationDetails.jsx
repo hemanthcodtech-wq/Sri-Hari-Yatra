@@ -3,10 +3,39 @@ import { CheckCircle2 } from 'lucide-react';
 import SEO from '../components/common/SEO';
 import PageHero from '../components/common/PageHero';
 import { destinationsData } from '../data/destinationsData';
+import { useData } from '../context/DataContext';
+import hillStationImg from '../assets/images/hill-station.jpg';
 
 export default function DestinationDetails() {
   const { slug } = useParams();
-  const dest = destinationsData.find((d) => d.slug === slug);
+  const { destinations } = useData();
+  const rawList = destinations?.length ? destinations : destinationsData;
+
+  const normalizedList = rawList.map((d, idx) => {
+    const fallback = destinationsData[idx % destinationsData.length];
+    if (Array.isArray(d)) {
+      return {
+        ...fallback,
+        slug: d[0] || fallback.slug,
+        name: d[1] || fallback.name,
+        tagline: d[2] || `Explore ${d[1] || 'this destination'} with Sri Hari Yatra`,
+        image: d[3] || hillStationImg,
+        overview:
+          d[2] ||
+          `Plan a comfortable journey to ${d[1] || 'this destination'} from Tirupati with Sri Hari Yatra Tours & Travels.`,
+      };
+    }
+    return {
+      ...fallback,
+      ...d,
+      name: d.name || d.title || fallback.name,
+      image: d.image || d.image_url || hillStationImg,
+    };
+  });
+
+  const dest =
+    normalizedList.find((d) => d.slug === slug) ||
+    destinationsData.find((d) => d.slug === slug);
 
   if (!dest) {
     return (

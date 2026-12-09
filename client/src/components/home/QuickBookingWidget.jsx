@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { MapPin, Calendar, Clock, Users, Car } from 'lucide-react';
+import { MapPin, Calendar, Clock, Users, Car, MessageCircle } from 'lucide-react';
 import { fleetData } from '../../data/fleetData';
+import { whatsappBooking } from '../../data/siteData';
 
 const tabs = ['Local Trip', 'Outstation Trip', 'Airport Transfer', 'Tour Package'];
 
 export default function QuickBookingWidget() {
-  const navigate = useNavigate();
   const [tripType, setTripType] = useState('Local Trip');
   const [form, setForm] = useState({
     pickup: '',
@@ -20,11 +19,8 @@ export default function QuickBookingWidget() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const params = new URLSearchParams({
-      tripType,
-      ...form,
-    });
-    navigate(`/booking?${params.toString()}`);
+    const msg = `Hello Sri Hari Yatra Tours & Travels, I would like a quote:\n- Trip Type: ${tripType}\n- Pickup: ${form.pickup}\n- Drop: ${form.drop}\n- Date: ${form.date}${form.time ? ` ${form.time}` : ''}${form.returnDate ? `\n- Return Date: ${form.returnDate}` : ''}\n- Passengers: ${form.passengers}\n- Vehicle: ${form.vehicle}`;
+    window.open(whatsappBooking(msg), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -169,9 +165,10 @@ export default function QuickBookingWidget() {
           <div className="flex items-end lg:col-span-2">
             <button
               type="submit"
-              className="w-full py-2.5 px-6 rounded-lg bg-[#06283D] hover:bg-[#031725] text-[#F3D477] font-semibold text-sm transition-colors border border-[#D4A017]/40 cursor-pointer"
+              className="w-full py-2.5 px-6 rounded-lg bg-[#06283D] hover:bg-[#031725] text-[#F3D477] font-semibold text-sm transition-colors border border-[#D4A017]/40 cursor-pointer inline-flex items-center justify-center gap-2"
             >
-              Get a Quote →
+              <MessageCircle className="w-4 h-4 text-emerald-400" />
+              Get Quote via WhatsApp →
             </button>
           </div>
         </form>

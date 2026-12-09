@@ -6,6 +6,7 @@ import PageHero from '../components/common/PageHero';
 import { destinationsData } from '../data/destinationsData';
 import { useData } from '../context/DataContext';
 import destinationsHeroImg from '../assets/images/hill-station.jpg';
+import hillStationImg from '../assets/images/hill-station.jpg';
 
 const categories = ['All', 'Spiritual Destinations', 'Heritage Destinations', 'Hill Stations', 'Beach Destinations'];
 
@@ -77,6 +78,10 @@ export default function Destinations() {
                 <img
                   src={dest.image}
                   alt={dest.name}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = hillStationImg;
+                  }}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   loading="lazy"
                 />
